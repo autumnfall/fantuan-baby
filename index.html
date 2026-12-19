@@ -70,7 +70,7 @@ const recipes=[
 const parts=i=>recipes[i][1].split(' ').map(v=>v.match(/([^0-9]+)(\d+)/).slice(1)), foods=i=>parts(i).map(a=>a[0]), grams=i=>parts(i).map(a=>a.join(' ')+'g').join('  ·  ')
 const icons={小米:'🌾',南瓜:'🎃',大米:'🍚',牛肉:'🥩',西兰花:'🥦',小麦面条:'🍜',番茄:'🍅',鸡蛋:'🥚',香蕉:'🍌',燕麦粉:'🌾',土豆:'🥔',鸡肉:'🍗',胡萝卜:'🥕',菠菜:'🥬',紫薯:'🍠',强化铁米粉:'🥣'}
 const $=s=>document.querySelector(s),dlg=$('dialog'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
-let db=JSON.parse(localStorage.getItem('rice1')||'null')||{name:'糯糯',age:8,plans:{},logs:{},fav:[],trials:[],buy:{}}
+let db=JSON.parse(localStorage.getItem('rice1')||'null')||{name:'骐骐',age:8,plans:{},logs:{},fav:[],trials:[],buy:{},nicknameVersion:1}
 let page=4,day=0,filter=0,query='',timer
 const date=n=>{let d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d},key=n=>{let d=date(n);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')},wk=n=>(date(n).getDay()+6)%7,offset=day-wk(day)
 const save=()=>{try{localStorage.setItem('rice1',JSON.stringify(db))}catch{alert('本地空间不足，记录暂未保存。')}}
@@ -84,6 +84,11 @@ function shift(n){day=n;render()}
 function plan(n=day){
 let d=key(n),a=db.age,w=((Date.parse(d)-Date.parse(db.start))/86400000%3+3)%3
 return db.plans[d]|| (a===6?[[9],[6],[8]][w]:a===7?[[0,1],[4,5],[8,1]][w]:[[0,1,2],[a>=10?3:7,5,4],[8,2,1]][w])
+}
+if(!db.nicknameVersion){
+ if(db.name==='糯糯')db.name='骐骐'
+ db.nicknameVersion=1
+ save()
 }
 if(!db.start){db.start=key(0);save()}
 const slot=j=>db.age===6?1:j,mealKey=j=>key(day)+'/'+j
