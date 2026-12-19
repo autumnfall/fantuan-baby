@@ -93,7 +93,7 @@ if(!db.nicknameVersion){
 if(!db.start){db.start=key(0);save()}
 const slot=j=>db.age===6?1:j,mealKey=j=>key(day)+'/'+j
 function render(){
-$('#head').innerHTML=btn(logo+'饭团日记','go(4)','logo')+'<nav>'+[4,0,1,2,3].map(i=>btn(ic(['bag','book','leaf','heart','home'][i],20)+nav[i],'go('+i+')',page===i?'on':'')).join('')+'</nav>'+btn('<span class="avatar">🐻</span>'+esc(db.name)+ic('down',16),'profile()')
+$('#head').innerHTML=btn(logo+'饭团日记','go(4)','logo')+'<nav>'+[4,0,1,2,3].map(i=>btn(ic(['bag','book','leaf','heart','home'][i],20)+nav[i],'go('+i+')',page===i?'on':'')).join('')+'</nav>'+btn('<span class="avatar">🐴</span>'+esc(db.name)+ic('down',16),'profile()')
 $('main').innerHTML=page===4?chart():page===0?home():page===2?trialPage():library()
 }
 function watchFoods(list){
