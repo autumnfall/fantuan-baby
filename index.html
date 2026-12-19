@@ -92,8 +92,20 @@ if(!db.nicknameVersion){
 }
 if(!db.start){db.start=key(0);save()}
 const slot=j=>db.age===6?1:j,mealKey=j=>key(day)+'/'+j
+const ponyAvatar=`<svg viewBox="0 0 80 80" width="100%" height="100%" role="img" aria-label="小马头像">
+<g stroke="#683c2a" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#ffc27e" d="M18 29C10 23 9 6 14 5Q21 4 29 18Q39 14 51 18Q60 3 66 5C71 7 70 23 62 29C73 50 69 70 40 71S7 49 18 29Z"/>
+<path stroke="#ef8a6c" stroke-width="4.5" d="m18 14 3 7m41-7-3 7"/>
+<path fill="#a35432" d="M17 31Q14 18 29 13Q33 6 45 7Q42 9 42 12Q58 11 61 28Q52 28 46 23Q44 32 32 34Q35 29 34 25Q27 32 17 31Z"/>
+<path fill="none" stroke="#e99555" d="M25 23Q28 18 34 17"/>
+<ellipse cx="40" cy="59" rx="21" ry="13.5" fill="#fff1d9"/>
+<path d="M36 63q4 5 8 0" fill="none" stroke-width="2.6"/>
+</g>
+<g fill="#4e2c24"><ellipse cx="26" cy="41" rx="4.6" ry="5.7"/><ellipse cx="54" cy="41" rx="4.6" ry="5.7"/><ellipse cx="32" cy="56" rx="2.2" ry="2.8"/><ellipse cx="48" cy="56" rx="2.2" ry="2.8"/></g>
+<g fill="white"><circle cx="25" cy="39" r="1.7"/><circle cx="53" cy="39" r="1.7"/></g>
+<g fill="#ff877c"><ellipse cx="20" cy="50" rx="5.3" ry="3.2"/><ellipse cx="60" cy="50" rx="5.3" ry="3.2"/></g></svg>`
 function render(){
-$('#head').innerHTML=btn(logo+'饭团日记','go(4)','logo')+'<nav>'+[4,0,1,2,3].map(i=>btn(ic(['bag','book','leaf','heart','home'][i],20)+nav[i],'go('+i+')',page===i?'on':'')).join('')+'</nav>'+btn('<span class="avatar">🐴</span>'+esc(db.name)+ic('down',16),'profile()')
+$('#head').innerHTML=btn(logo+'饭团日记','go(4)','logo')+'<nav>'+[4,0,1,2,3].map(i=>btn(ic(['bag','book','leaf','heart','home'][i],20)+nav[i],'go('+i+')',page===i?'on':'')).join('')+'</nav>'+btn('<span class="avatar">' + ponyAvatar + '</span>'+esc(db.name)+ic('down',16),'profile()')
 $('main').innerHTML=page===4?chart():page===0?home():page===2?trialPage():library()
 }
 function watchFoods(list){
